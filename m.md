@@ -98,3 +98,43 @@ plot(data$Age, data$Spending,<br>
 **4. Pearson Correlation**<br>
 cor(data$Age, data$Spending,<br>
     method="pearson")<br>
+
+
+**Question 9.** Calculate conversion rate, sales-to-advertising ratio and cost per conversion for
+each Channel. Visualize channel performance and identify the most cost-efficient channel.
+Dataset: datasets/P2_campaign_channel_performance.csv
+
+**1. Import dataset**<br>
+data <- read.csv(file.choose())<br>
+
+**2. Conversion Rate**<br>
+data$Conversion_Rate <- <br>
+  (data$Conversions / data$Visitors) * 100<br>
+
+**3. Sales to Advertising Ratio**<br>
+data$Sales_Ratio <- <br>
+  data$Sales / data$Advertising_Expenditure<br>
+
+**4. Cost per Conversion**<br>
+data$Cost_Per_Conversion <-<br> 
+  data$Advertising_Expenditure / data$Conversions<br>
+
+**5. Display Result**<br>
+data<br>
+
+**6. Conversion Rate Bar Chart**<br>
+barplot(data$Conversion_Rate,<br>
+        names.arg=data$Channel,<br>
+        col="skyblue",<br>
+        main="Conversion Rate by Channel",<br>
+        las=2)<br>
+
+**7. Cost per Conversion Bar Chart**
+barplot(data$Cost_Per_Conversion,<br>
+        names.arg=data$Channel,<br>
+        col="orange",<br>
+        main="Cost per Conversion",<br>
+        las=2)<br>
+
+**8. Most Cost-Efficient Channel**<br>
+data[which.min(data$Cost_Per_Conversion), ]<br>
