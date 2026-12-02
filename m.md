@@ -39,3 +39,36 @@ Create a bar chart of total Sales by Category and a second chart showing the
 number of distinct orders by category. Identify the strongest and weakest categories and
 recommend a marketing action.
 Dataset: datasets/P2_category_sales.csv
+
+
+**Read CSV**<br>
+data <- read.csv(file.choose())<br>
+
+**1. Total Sales by Category**<br>
+sales <- aggregate(Sales ~ Category, data, sum)<br>
+
+**2. Bar Chart of Total Sales**<br>
+barplot(sales$Sales,<br>
+        names.arg = sales$Category,<br>
+        main = "Total Sales by Category",<br>
+        xlab = "Category",<br>
+        ylab = "Total Sales",<br>
+        col = "skyblue")<br><br>
+
+**3. Distinct Orders by Category**<br>
+orders <- aggregate(Order_ID ~ Category, data,<br>
+                    function(x) length(unique(x)))<br>
+
+**4. Bar Chart of Distinct Orders**<br>
+barplot(orders$Order_ID,<br>
+        names.arg = orders$Category,<br>
+        main = "Distinct Orders by Category",<br>
+        xlab = "Category",<br>
+        ylab = "Number of Orders",<br>
+        col = "orange")<br><br>
+
+**5. Identify Highest Sales Category**<br>
+sales[which.max(sales$Sales), ]<br>
+
+**6. Identify Lowest Sales Category**<br>
+sales[which.min(sales$Sales), ]
