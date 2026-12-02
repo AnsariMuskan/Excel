@@ -1,33 +1,34 @@
-Question 6. Create a monthly sales line chart and a histogram of Sales. Identify the months with
+**Question 6**
+Create a monthly sales line chart and a histogram of Sales. Identify the months with
 the highest and lowest sales and interpret the distribution.
 Dataset: datasets/P2_monthly_sales_advertising.csv
 
-**Read CSV**
+**Read CSV**<br>
 data <- read.csv(file.choose())
 
 
-**Convert Month into Date**
+**Convert Month into Date**<br>
 data$Month <- as.Date(data$Month)
 
 
-**1. Monthly Sales Line Chart**
-plot(data$Month, data$Sales,
-     type = "o",
-     main = "Monthly Sales",
-     xlab = "Month",
-     ylab = "Sales")
+**1. Monthly Sales Line Chart**<br>
+plot(data$Month, data$Sales,<br>
+     type = "o",<br>
+     main = "Monthly Sales",<br>
+     xlab = "Month",<br>
+     ylab = "Sales")<br>
 
 
-**2. Histogram of Sales**
-hist(data$Sales,
-     main = "Sales Distribution",
-     xlab = "Sales",
-     col = "skyblue")
+**2. Histogram of Sales**<br>
+hist(data$Sales,<br>
+     main = "Sales Distribution",<br>
+     xlab = "Sales",<br>
+     col = "skyblue")<br>
 
 
-**3. Identify Highest Sales Month**
+**3. Identify Highest Sales Month**<br>
 data[which.max(data$Sales), ]
 
 
-**4. Identify Lowest Sales Month**
+**4. Identify Lowest Sales Month**<br>
 data[which.min(data$Sales), ]
