@@ -32,3 +32,10 @@ data[which.max(data$Sales), ]
 
 **4. Identify Lowest Sales Month**<br>
 data[which.min(data$Sales), ]
+
+
+**Question 7**
+Create a bar chart of total Sales by Category and a second chart showing the
+number of distinct orders by category. Identify the strongest and weakest categories and
+recommend a marketing action.
+Dataset: datasets/P2_category_sales.csv
