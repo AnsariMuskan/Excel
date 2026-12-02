@@ -72,3 +72,29 @@ sales[which.max(sales$Sales), ]<br>
 
 **6. Identify Lowest Sales Category**<br>
 sales[which.min(sales$Sales), ]
+
+**Question 8.** Draw a histogram of customer Age and a scatter plot of Age against Spending.
+Calculate Pearson&#39;s correlation and interpret the direction and strength of the relationship.
+Dataset: datasets/P2_customer_age_spending.csv
+
+
+
+**1. Import dataset**<br>
+data <- read.csv(file.choose())<br>
+
+**2. Histogram of Age**<br>
+hist(data$Age,<br>
+     col="skyblue",<br>
+     main="Customer Age",<br>
+     xlab="Age")<br>
+
+**3. Scatter Plot**<br>
+plot(data$Age, data$Spending,<br>
+     col="blue",<br>
+     main="Age vs Spending",<br>
+     xlab="Age",<br>
+     ylab="Spending")<br>
+
+**4. Pearson Correlation**<br>
+cor(data$Age, data$Spending,<br>
+    method="pearson")<br>
