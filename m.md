@@ -138,3 +138,97 @@ barplot(data$Cost_Per_Conversion,<br>
 
 **8. Most Cost-Efficient Channel**<br>
 data[which.min(data$Cost_Per_Conversion), ]<br>
+
+Question 10. Examine the relationship between Advertising_Expenditure and Sales using a
+scatter plot and correlation analysis. Compare products using Sales and Customer_Count.
+Dataset: datasets/P2_product_performance.csv
+
+
+**Read the Dataset**<br>
+data <- read.csv("datasets/P2_product_performance.csv")<br><br>
+
+**1. View the Data**<br>
+print(data)<br><br>
+
+**2. Scatter Plot: Advertising Expenditure vs Sales**<br>
+plot(data$Advertising_Expenditure, data$Sales,<br>
+     main = "Advertising Expenditure vs Sales",<br>
+     xlab = "Advertising Expenditure",<br>
+     ylab = "Sales",<br>
+     col = "blue",<br>
+     pch = 19)<br><br>
+
+**3. Correlation Analysis**<br>
+correlation <- cor(data$Advertising_Expenditure, data$Sales)<br>
+print(correlation)<br><br>
+
+**4. Correlation Test**<br>
+cor.test(data$Advertising_Expenditure, data$Sales)<br><br>
+
+**5. Compare Sales of Products**<br>
+barplot(data$Sales,<br>
+        names.arg = data$Product,<br>
+        main = "Sales by Product",<br>
+        xlab = "Products",<br>
+        ylab = "Sales",<br>
+        col = "skyblue",<br>
+        las = 2)<br><br>
+
+**6. Compare Customer Count**<br>
+barplot(data$Customer_Count,<br>
+        names.arg = data$Product,<br>
+        main = "Customer Count by Product",<br>
+        xlab = "Products",<br>
+        ylab = "Customer Count",<br>
+        col = "orange",<br>
+        las = 2)
+        
+Question 11. Compare customer count, average Spending and average Purchase_Frequency
+across Segment groups. Create at least two visualizations and recommend a priority segment.
+Dataset: datasets/P2_customer_segments.csv
+
+
+**Read the Dataset**<br>
+data <- read.csv("datasets/P2_customer_segments.csv")<br><br>
+
+**1. View the Data**<br>
+print(data)<br><br>
+
+**2. Find Customer Count by Segment**<br>
+customer_count <- table(data$Segment)<br>
+print(customer_count)<br><br>
+
+**3. Find Average Spending by Segment**<br>
+avg_spending <- aggregate(Spending ~ Segment,<br>
+                          data = data,<br>
+                          mean)<br>
+print(avg_spending)<br><br>
+
+**4. Find Average Purchase Frequency by Segment**<br>
+avg_frequency <- aggregate(Purchase_Frequency ~ Segment,<br>
+                           data = data,<br>
+                           mean)<br>
+print(avg_frequency)<br><br>
+
+**5. Bar Plot for Customer Count**<br>
+barplot(customer_count,<br>
+        main = "Customer Count by Segment",<br>
+        xlab = "Segment",<br>
+        ylab = "Customer Count",<br>
+        col = "lightblue")<br><br>
+
+**6. Bar Plot for Average Spending**<br>
+barplot(avg_spending$Spending,<br>
+        names.arg = avg_spending$Segment,<br>
+        main = "Average Spending by Segment",<br>
+        xlab = "Segment",<br>
+        ylab = "Average Spending",<br>
+        col = "lightgreen")<br><br>
+
+**7. Bar Plot for Average Purchase Frequency**<br>
+barplot(avg_frequency$Purchase_Frequency,<br>
+        names.arg = avg_frequency$Segment,<br>
+        main = "Average Purchase Frequency",<br>
+        xlab = "Segment",<br>
+        ylab = "Purchase Frequency",<br>
+        col = "orange")
