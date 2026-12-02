@@ -2,11 +2,7 @@ Question 6. Create a monthly sales line chart and a histogram of Sales. Identify
 the highest and lowest sales and interpret the distribution.
 Dataset: datasets/P2_monthly_sales_advertising.csv
 
-
-
-# Question 6: Monthly Sales Analysis
-
-# Read CSV
+**Read CSV**
 data <- read.csv(file.choose())
 
 
