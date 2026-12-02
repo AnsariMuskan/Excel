@@ -6,7 +6,7 @@ Dataset: datasets/P2_monthly_sales_advertising.csv
 data <- read.csv(file.choose())
 
 
-# Convert Month into Date
+**Convert Month into Date**
 data$Month <- as.Date(data$Month)
 
 
